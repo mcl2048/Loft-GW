@@ -3,7 +3,12 @@
 set -e
 
 # 兼容不同大小写的 tunnelid 环境变量
-tunnelid="${tunnelid:-${TUNNELID:-${Tunnelid:-}}}"
+for variable_name in $(compgen -e); do
+  if [[ "${variable_name,,}" == "tunnelid" && -n "${!variable_name}" ]]; then
+    tunnelid="${!variable_name}"
+    break
+  fi
+done
 export tunnelid
 
 # 检查环境变量 tunnelid 是否存在

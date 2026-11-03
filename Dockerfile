@@ -26,6 +26,9 @@ RUN chmod +x /app/entrypoint.sh
 
 # 暴露可能需要的端口，默认值保持为 8000
 ARG myport=8000
-EXPOSE ${myport}
+ARG MYPORT
+ARG Myport
+ENV MYPORT=${MYPORT:-${Myport:-${myport}}}
+EXPOSE ${MYPORT}
 
 ENTRYPOINT ["/app/entrypoint.sh"]
