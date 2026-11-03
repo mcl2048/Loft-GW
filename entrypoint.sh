@@ -2,6 +2,10 @@
 
 set -e
 
+# 兼容不同大小写的 tunnelid 环境变量
+tunnelid="${tunnelid:-${TUNNELID:-${Tunnelid:-}}}"
+export tunnelid
+
 # 检查环境变量 tunnelid 是否存在
 if [ -z "$tunnelid" ]; then
   echo "[FATAL] 环境变量 'tunnelid' 未设置。容器即将退出。"

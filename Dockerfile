@@ -24,7 +24,8 @@ COPY entrypoint.sh /app/entrypoint.sh
 # 赋予启动脚本执行权限
 RUN chmod +x /app/entrypoint.sh
 
-# 暴露可能需要的端口
-EXPOSE 8000
+# 暴露可能需要的端口，默认值保持为 8000
+ARG myport=8000
+EXPOSE ${myport}
 
 ENTRYPOINT ["/app/entrypoint.sh"]
